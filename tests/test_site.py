@@ -152,6 +152,18 @@ def test_supporting_pages_have_content():
     assert "not public yet" in side and "coming soon" not in side
 
 
+def test_side_projects_link_public_repos():
+    t = (DOCS / "side-projects.md").read_text()
+    for repo in [
+        "docker-cicd-template",
+        "ansible-linux-hardening",
+        "terraform-google-web-server",
+        "monitoring-stack-compose",
+    ]:
+        assert f"https://github.com/janantowatori/{repo})" in t
+    assert "not been run against a live production environment" in t
+
+
 def test_case_studies_index_count_matches_cards():
     t = (DOCS / "case-studies" / "index.md").read_text()
     assert "Four projects" in t and t.count("](") == len(CASE_STUDIES)
