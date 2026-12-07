@@ -1,0 +1,7 @@
+_private/
+HANDOFF.md
+.superpowers/
+.venv/
+site/
+__pycache__/
+.pytest_cache/

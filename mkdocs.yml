@@ -1,0 +1,44 @@
+site_name: Jananto Watori
+site_url: !ENV [SITE_URL, "https://janantowatori.github.io/portfolio/"]
+repo_url: !ENV [REPO_URL, "https://github.com/janantowatori/portfolio"]
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Case Studies:
+      - case-studies/index.md
+      - IT Operations Automation Suite: case-studies/it-ops-automation.md
+      - Vidio Calendar: case-studies/content-calendar.md
+      - Multi-Cloud Billing Pipeline: case-studies/billing-pipeline.md
+      - Commercial Operations Platform: case-studies/commercial-platform.md
+  - Infrastructure: infrastructure.md
+  - Side Projects: side-projects.md
+  - About: about.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
