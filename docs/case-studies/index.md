@@ -1,6 +1,6 @@
 # Case Studies
 
-Three projects from my work at Vidio, each written up with context, my role, what I built and the impact.
+Four projects, each written up with context, my role, what I built and the impact.
 
 <div class="grid cards" markdown>
 

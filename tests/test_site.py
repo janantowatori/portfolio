@@ -107,9 +107,11 @@ def test_home_card_mentions_since_2021():
     assert "since 2021" in (DOCS / "index.md").read_text().lower()
 
 
-def test_about_contact_placeholder():
+def test_about_contact_has_github_and_no_owner_comment():
     t = (DOCS / "about.md").read_text()
-    assert "github.com/janantowatori" in t and "coming soon." in t and "<!-- OWNER:" in t
+    assert "github.com/janantowatori" in t
+    assert "mailto:jananto.watori01@gmail.com" in t
+    assert "<!-- OWNER" not in t and "coming soon" not in t.lower()
 
 
 def test_home_no_sole_developer_overclaim():
@@ -146,7 +148,13 @@ def test_billing_has_no_money_figures():
 def test_supporting_pages_have_content():
     for p in ["infrastructure.md", "side-projects.md", "case-studies/index.md"]:
         assert len((DOCS / p).read_text().split()) >= 80, p
-    assert "coming soon" in (DOCS / "side-projects.md").read_text().lower()
+    side = (DOCS / "side-projects.md").read_text().lower()
+    assert "not public yet" in side and "coming soon" not in side
+
+
+def test_case_studies_index_count_matches_cards():
+    t = (DOCS / "case-studies" / "index.md").read_text()
+    assert "Four projects" in t and t.count("](") == len(CASE_STUDIES)
 
 
 def test_commercial_platform_honest_status():

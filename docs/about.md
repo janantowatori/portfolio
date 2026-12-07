@@ -38,7 +38,4 @@ Based in Jakarta, Indonesia. Open to remote and regional roles.
 ## Contact
 
 - GitHub: [github.com/janantowatori](https://github.com/janantowatori)
-
-Email and LinkedIn coming soon.
-
-<!-- OWNER: add email/LinkedIn -->
+- Email: [jananto.watori01@gmail.com](mailto:jananto.watori01@gmail.com)
